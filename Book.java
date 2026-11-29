@@ -28,6 +28,8 @@ public class Book
 
     /**
      * getBookID - private 필드인 책 등록번호를 반환하는 메소드
+     * 
+     * @return bookID 책 등록번호
      */
     public String getBookID()
     {

@@ -29,16 +29,6 @@ public class Return
     }
 
     /**
-     * getLoanDate - 대출일시를 리턴해주는 메소드
-     *
-     * @return  loanDate 대출일시
-     */
-    public LocalDate getLoanDate()
-    {
-        return loanDate;
-    }
-
-    /**
      * display - 반납 정보를 화면에 출력하는 메소드
      */
     public void display()

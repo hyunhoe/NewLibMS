@@ -27,6 +27,8 @@ public class User
 
     /**
      * getStID - private 필드인 학번을 반환하는 메소드
+     * 
+     * @return stID 학번
      */
     public String getStID()
     {

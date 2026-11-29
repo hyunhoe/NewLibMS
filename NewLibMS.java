@@ -129,7 +129,7 @@ public class NewLibMS {
         else{
             book.display();
         }
-        // 2. 대출 가능 여부 체크
+        // 2. 반납 가능 여부 체크
         boolean resultBook = book.check();
         if(resultBook == true){
             System.out.println("대출 중이 아닌 책, 책 반납 불가능!");
@@ -149,15 +149,15 @@ public class NewLibMS {
         // 7. User객체와 Loan 객체 링크 해제
         user.deleteLink(temporaryLoan);
         // 8. LoanDB에서 Loan 객체 제거
-        loanDB.remove(temporaryLoan);
+        loanDB.removeLoan(temporaryLoan);
         // 9. 반납 객체 생성 
-        Return BookReturn = new Return(temporaryLoan.getLoanDate(), user.getStID(), bookID);
+        Return bookReturn = new Return(temporaryLoan.getLoanDate(), user.getStID(), bookID);
         // 10. 대출 정보, 대출 권수 출력
         System.out.println("\n=== 반납 확인증 ===");
-        BookReturn.display();
+        bookReturn.display();
         System.out.println("현재 총 대출 권수: " + user.loanData.size() + "권");
         System.out.println("===================");
         // 11. 반납 정보 DB 저장
-        returnDB.save(BookReturn);        
+        returnDB.save(bookReturn);        
     }
 }
