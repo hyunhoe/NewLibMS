@@ -151,13 +151,13 @@ public class NewLibMS {
         // 8. LoanDB에서 Loan 객체 제거
         loanDB.removeLoan(temporaryLoan);
         // 9. 반납 객체 생성 
-        Return bookReturn = new Return(temporaryLoan.getLoanDate(), user.getStID(), bookID);
+        Return returnRecord = new Return(temporaryLoan.getLoanDate(), user.getStID(), bookID);
         // 10. 대출 정보, 대출 권수 출력
         System.out.println("\n=== 반납 확인증 ===");
-        bookReturn.display();
+        returnRecord.display();
         System.out.println("현재 총 대출 권수: " + user.loanData.size() + "권");
         System.out.println("===================");
         // 11. 반납 정보 DB 저장
-        returnDB.save(bookReturn);        
+        returnDB.save(returnRecord);        
     }
 }
