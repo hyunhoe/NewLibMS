@@ -11,7 +11,8 @@ public class NewLibMS {
     private UserDB userDB;
     private BookDB bookDB;
     private LoanDB loanDB;
-
+    private ReturnDB returnDB;
+    
     /**
      * NewLibMS 객체 생성자
      * 시스템 시작 시 각 데이터베이스를 초기화합니다.
@@ -21,6 +22,7 @@ public class NewLibMS {
         this.userDB = new UserDB();
         this.bookDB = new BookDB();
         this.loanDB = new LoanDB();
+        this.returnDB = new ReturnDB();
     }
 
     /**
