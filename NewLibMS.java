@@ -113,13 +113,51 @@ public class NewLibMS {
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 도서 반납 기능
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  bookID  반납하려는 Book의 bookID(책 등록번호)
      */
     public void returnBook(String bookID)
     {
+        // 1. 책 검색
+        Book book = bookDB.search(bookID);
         
+        if(book == null){
+            System.out.println("책을 찾을 수 없음!");
+            return;
+        }
+        else{
+            book.display();
+        }
+        // 2. 대출 가능 여부 체크
+        boolean resultBook = book.check();
+        if(resultBook == true){
+            System.out.println("대출 중이 아닌 책, 책 반납 불가능!");
+            return;
+        }
+        else{
+            System.out.println("책 반납 가능!");
+        }
+        // 3. Book 객체와 링크된 Loan 객체 찾기
+        Loan temporaryLoan = book.findLoan();
+        // 4. Loan 객체와 링크된 User 객체 찾기
+        User user = temporaryLoan.findUser();
+        // 5. Book 객체와 Loan 객체 링크 해제
+        book.deleteLink();
+        // 6. Loan객체 링크 해제
+        temporaryLoan.deleteLink();
+        // 7. User객체와 Loan 객체 링크 해제
+        user.deleteLink(temporaryLoan);
+        // 8. LoanDB에서 Loan 객체 제거
+        loanDB.remove(temporaryLoan);
+        // 9. 반납 객체 생성 
+        Return BookReturn = new Return(temporaryLoan.getLoanDate(), user.getStID(), bookID);
+        // 10. 대출 정보, 대출 권수 출력
+        System.out.println("\n=== 대출 확인증 ===");
+        BookReturn.display();
+        System.out.println("현재 총 대출 권수: " + user.loanData.size() + "권");
+        System.out.println("===================");
+        // 11. 대출 정보 DB 저장
+        returnDB.save(BookReturn);        
     }
 }
