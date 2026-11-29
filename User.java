@@ -9,7 +9,7 @@ import java.util.*;
 public class User
 {
     private String stID; // private 
-    String name; 
+    private String name; 
     ArrayList<Loan> loanData;
 
     /**
@@ -41,7 +41,7 @@ public class User
         System.out.println("학번 : " + stID);
         System.out.println("이름 : " + name);
     }
-    
+
     /**
      * check - 이용자의 대출 가능 여부를 확인하는 메소드
      *

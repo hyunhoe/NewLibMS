@@ -6,9 +6,9 @@
  */
 public class Book
 {
-    String title;            // 책 제목
-    String author;           // 저자
-    private String bookID;   // private
+    private String title;            // 책 제목
+    private String author;           // 저자
+    private String bookID;           // private
     Loan loanData;           // Loan과 1:1 연관
 
     /**
