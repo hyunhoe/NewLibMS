@@ -52,4 +52,14 @@ public class User
         boolean resultUser = loanData.size() < 3;
         return resultUser;
     }
+
+    /**
+     * deleteLink - 대출 객체와의 링크를 삭제하는 메소드
+     *
+     * @param  loan 대출 객체
+     */
+    public void deleteLink(Loan loan)
+    {
+        this.loanData.remove(loan);
+    }
 }

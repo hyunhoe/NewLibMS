@@ -54,4 +54,13 @@ public class Book
         boolean resultBook = (loanData == null);
         return resultBook;
     }
+
+    /**
+     * deleteLink - 대출 객체와의 링크를 삭제하는 메소드
+     *
+     */
+    public void deleteLink()
+    {
+        this.loanData = null;
+    }
 }

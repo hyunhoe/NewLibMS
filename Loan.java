@@ -12,7 +12,7 @@ public class Loan
     private LocalDate dueDate;    // 반납기한 (대출일로부터 14일 뒤)
     private User borrower;        // 대출자
     private Book borrowedBook;    // 대출도서
-     
+
     /**
      * Loan 클래스의 객체 생성자
      * 
@@ -25,7 +25,7 @@ public class Loan
         this.dueDate = loanDate.plusDays(14);       // 대출일로부터 14일 후를 반납기한으로 설정
         this.borrower = user;                       // 대출자 연결
         this.borrowedBook = book;                   // 대출도서 연결
-        
+
         user.loanData.add(this);
         book.loanData = this;
     }
@@ -39,5 +39,15 @@ public class Loan
         borrowedBook.display();
         System.out.println("대출일시: " + loanDate);
         System.out.println("반납기한: " + dueDate);
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     */
+    public void deleteLink()
+    {
+        this.borrower = null;
+        this.borrowedBook = null;
     }
 }
