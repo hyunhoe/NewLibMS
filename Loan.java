@@ -59,4 +59,14 @@ public class Loan
         this.borrower = null;
         this.borrowedBook = null;
     }
+
+    /**
+     * getLoanDate - 대출일시를 리턴해주는 메소드
+     *
+     * @return loanDate 대출일시
+     */
+    public LocalDate getLoanDate()
+    {
+        return loanDate;
+    }
 }
