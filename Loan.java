@@ -42,8 +42,7 @@ public class Loan
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
+     * deleteLink - 이용자 객체와 책 객체와의 링크를 삭제하는 메소드
      */
     public void deleteLink()
     {
