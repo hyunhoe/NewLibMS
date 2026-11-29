@@ -153,11 +153,11 @@ public class NewLibMS {
         // 9. 반납 객체 생성 
         Return BookReturn = new Return(temporaryLoan.getLoanDate(), user.getStID(), bookID);
         // 10. 대출 정보, 대출 권수 출력
-        System.out.println("\n=== 대출 확인증 ===");
+        System.out.println("\n=== 반납 확인증 ===");
         BookReturn.display();
         System.out.println("현재 총 대출 권수: " + user.loanData.size() + "권");
         System.out.println("===================");
-        // 11. 대출 정보 DB 저장
+        // 11. 반납 정보 DB 저장
         returnDB.save(BookReturn);        
     }
 }
