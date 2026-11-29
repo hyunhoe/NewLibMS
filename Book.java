@@ -56,6 +56,16 @@ public class Book
     }
 
     /**
+     * findLoan - 책 객체와 링크된 대출 객체를 찾아 리턴해주는 메소드
+     *
+     * @return  loanData 링크된 대출 객체
+     */
+    public Loan findLoan()
+    {
+        return loanData;
+    }
+
+    /**
      * deleteLink - 대출 객체와의 링크를 삭제하는 메소드
      *
      */

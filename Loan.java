@@ -42,6 +42,16 @@ public class Loan
     }
 
     /**
+     * findUser - 대출 객체와 링크된 이용자 객체를 찾아 리턴해주는 메소드
+     *
+     * @return  borrower 링크된 이용자 객체
+     */
+    public User findUser()
+    {
+        return borrower;
+    }
+
+    /**
      * deleteLink - 이용자 객체와 책 객체와의 링크를 삭제하는 메소드
      */
     public void deleteLink()
