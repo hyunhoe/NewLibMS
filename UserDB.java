@@ -4,15 +4,19 @@ import java.util.*;
  * UserDB 도서관 이용자 데이터베이스 관리하는 클래스
  *
  * @author (2023320023 이현회)
- * @version (2026.11.23)
+ * @version (2026.11.30)
  */
 public class UserDB
 {
-    private ArrayList<User> userDB; // ArrayList
+    private TreeSet<User> userDB; // TreeSet (학번 stID 기준 오름차순 정렬)
 
+    /**
+     * UserDB 객체 생성자
+     * 학번(stID)을 기준으로 오름차순 정렬되는 TreeSet을 초기화합니다.
+     */
     public UserDB()
     {
-        userDB = new ArrayList<User>();
+        userDB = new TreeSet<User>((u1, u2) -> u1.getStID().compareTo(u2.getStID()));
     }
 
     /**
