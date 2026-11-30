@@ -4,15 +4,32 @@ import java.util.*;
  * BookDB 책 정보를 저장하고 검색 하는 클래스
  *
  * @author (2023320018_김현중)
- * @version (2026.11.23)
+ * @version (2026.11.30)
  */
 public class BookDB
 {
-    private TreeSet<Book> bookDB; // TreeSet
+    private TreeSet<Book> bookDB; // TreeSet (bookID 오름차순 정렬)
+    private int nextID;           // 자동 도서 등록번호 발급용 순번 카운터
 
+    /**
+     * BookDB 객체 생성자
+     * 도서 저장소(TreeSet)를 초기화하고, 시작 등록번호를 1로 설정합니다.
+     */
     public BookDB()
     {
         bookDB = new TreeSet<Book>((b1, b2) -> b1.getBookID().compareTo(b2.getBookID()));
+        this.nextID = 1;
+    }
+
+    /**
+     * generateBookID - 새로운 도서 등록번호를 자동으로 생성하는 메소드
+     * ("B000001" ~ "B999999" 형식으로 순차 발급)
+     *
+     * @return 자동 생성된 책 등록번호
+     */
+    public String generateBookID()
+    {
+        return String.format("B%06d", nextID++);
     }
 
     /**
