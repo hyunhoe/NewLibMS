@@ -144,7 +144,7 @@ public class NewLibMS {
         User user = temporaryLoan.findUser();
         // 5. Book 객체와 Loan 객체 링크 해제
         book.deleteLink();
-        // 6. Loan객체 링크 해제
+        // 6. Loan 객체 내부 User와 Book을 null로 초기화하여 링크 해제
         temporaryLoan.deleteLink();
         // 7. User객체와 Loan 객체 링크 해제
         user.deleteLink(temporaryLoan);
