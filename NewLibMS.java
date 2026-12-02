@@ -13,7 +13,7 @@ public class NewLibMS {
     private BookDB bookDB;          // 도서 데이터베이스
     private LoanDB loanDB;          // 대출 기록 데이터베이스
     private ReturnDB returnDB;      // 반납 기록 데이터베이스
-    
+
     /**
      * NewLibMS 객체 생성자
      * 시스템 이름을 설정하고 각 데이터베이스(UserDB, BookDB, LoanDB, ReturnDB)를 초기화합니다.
@@ -126,7 +126,7 @@ public class NewLibMS {
     {
         // 1. 책 검색 및 1차 alt(존재 여부 확인)
         Book book = bookDB.search(bookID);
-        
+
         if (book == null) {
             System.out.println("책을 찾을 수 없음!");
             return;
@@ -164,5 +164,21 @@ public class NewLibMS {
         System.out.println("===================");
         // 11. 반납 기록을 ReturnDB에 저장
         returnDB.save(returnRecord);        
+    }
+
+    /**
+     * displayBooksForLoan - 대출 가능한 책 출력
+     */
+    public void displayBooksForLoan()
+    {
+        bookDB.displayBooksForLoan();
+    }
+    
+    /**
+     * displayBooksOnLoan - 대출 중인 책 출력
+     */
+    public void displayBooksOnLoan()
+    {
+        bookDB.displayBooksOnLoan();
     }
 }

@@ -57,4 +57,56 @@ public class BookDB
     {
         bookDB.add(book);
     }
+    
+    /**
+     * displayBooksForLoan - 대출 가능한 책 화면에 출력
+     */
+    public void displayBooksForLoan()
+    {
+        boolean anyBooksForLoan = false;
+        
+        Iterator<Book> it = bookDB.iterator();
+        while(it.hasNext()){
+            Book book = it.next();
+            boolean resultBook = book.check();
+            if(resultBook == true){
+                    book.display();
+                    System.out.println();
+                    anyBooksForLoan = true;
+            }
+        }
+            
+        if(anyBooksForLoan == false){
+            System.out.println("[ 대출 가능한 책이 존재하지 않습니다 ]");
+        }
+        else{
+            System.out.println("[ 대출 가능한 책 모두 출력 완료 ]");
+        }
+    }
+    
+    /**
+     * displayBooksOnLoan - 대출 중인 책 화면에 출력
+     */
+    public void displayBooksOnLoan()
+    {
+        boolean anyBooksOnLoan = false;
+        
+        Iterator<Book> it = bookDB.iterator();
+        while(it.hasNext()){
+            Book book = it.next();
+            boolean resultBook = book.check();
+            if(resultBook == false){
+                    book.display();
+                    System.out.println();
+                    anyBooksOnLoan = true;
+            }
+        }
+            
+        if(anyBooksOnLoan == false){
+            System.out.println("[ 대출 중인 책이 존재하지 않습니다 ]");
+        }
+        else{
+            System.out.println("[ 대출 중인 책 모두 출력 완료 ]");
+        }
+    }
 }
