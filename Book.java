@@ -9,7 +9,7 @@ public class Book
     private String title;            // 책 제목
     private String author;           // 저자
     private String bookID;           // private
-    Loan loanData;           // Loan과 1:1 연관
+    Loan loanData;                   // Loan과 1:1 연관
 
     /**
      * Book - 클래스의 객체 생성자
@@ -20,10 +20,10 @@ public class Book
      */
     public Book(String title, String author, String bookID)
     {
-        this.title = title;
-        this.author = author;
-        this.bookID = bookID;
-        this.loanData = null;
+        this.title = title;           //전달받은 책 제목 저장
+        this.author = author;         //전달받은 저자 저장
+        this.bookID = bookID;         //전달받은 책 등록번호 저장
+        this.loanData = null;         //초기 상태를 대출 가능 상태로 설정
     }
 
     /**
@@ -33,7 +33,7 @@ public class Book
      */
     public String getBookID()
     {
-        return bookID;
+        return bookID;                 //책 등록번호 반환
     }
 
     /**
@@ -41,9 +41,9 @@ public class Book
      */
     public void display()
     {
-        System.out.println("책 제목: " + title);
-        System.out.println("저자 : " + author);
-        System.out.println("책 ID: " + bookID);
+        System.out.println("책 제목: " + title);      //책 제목 출력
+        System.out.println("저자 : " + author);       //저자 출력
+        System.out.println("책 ID: " + bookID);      //책 등록번호 출력
     }
 
     /**
@@ -53,8 +53,8 @@ public class Book
      */
     public boolean check()
     {
-        boolean resultBook = (loanData == null);
-        return resultBook;
+        boolean resultBook = (loanData == null);        //대출 객체와의 링크 존재 여부 검사
+        return resultBook;                              //책의 대출 가능 여부 반환
     }
 
     /**
@@ -64,7 +64,7 @@ public class Book
      */
     public Loan findLoan()
     {
-        return loanData;
+        return loanData;            // 책 객체와 연결된 대출 객체 반환
     }
 
     /**
@@ -73,6 +73,6 @@ public class Book
      */
     public void deleteLink()
     {
-        this.loanData = null;
+        this.loanData = null;       //대출 객체와의 링크 해제
     }
 }
