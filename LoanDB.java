@@ -10,7 +10,7 @@ public class LoanDB {
     private ArrayList<Loan> loanDB; // ArrayList
 
     public LoanDB() {
-        this.loanDB = new ArrayList<Loan>();
+        this.loanDB = new ArrayList<Loan>(); //대출 객체를 저장할 ArrayList생성
     }
 
     /**
@@ -19,7 +19,7 @@ public class LoanDB {
      * @param loan 새로 추가할 대출 객체(Loan)
      */
     public void save(Loan loan) {
-        this.loanDB.add(loan);
+        this.loanDB.add(loan); //전달받은 Loan객체를 LoanDB에 추가
     }
 
     /**
@@ -29,6 +29,6 @@ public class LoanDB {
      */
     public void removeLoan(Loan loan)
     {
-        loanDB.remove(loan);
+        loanDB.remove(loan);  //전달 받은 Loan 객체를 LoanDB에서 삭제
     }
 }
