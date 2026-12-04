@@ -26,8 +26,8 @@ public class Loan
         this.borrower = user;                       // 대출자 연결
         this.borrowedBook = book;                   // 대출도서 연결
 
-        user.loanData.add(this);
-        book.loanData = this;
+        user.loanData.add(this);                    //이용자의 대출 목록에 현재 Loan 객체 추가
+        book.loanData = this;                       //도서 객체와 현재 Loan 객체의 링크 연결
     }
 
     /**
@@ -35,10 +35,10 @@ public class Loan
      */
     public void display()
     {
-        borrower.display();
-        borrowedBook.display();
-        System.out.println("대출일시: " + loanDate);
-        System.out.println("반납기한: " + dueDate);
+        borrower.display();                              //대출한 이용자의 정보 출력
+        borrowedBook.display();                          //대출된 도서의 정보 출력
+        System.out.println("대출일시: " + loanDate);      //대출 날짜 출력
+        System.out.println("반납기한: " + dueDate);       //반납기한 출력
     }
 
     /**
@@ -48,7 +48,7 @@ public class Loan
      */
     public User findUser()
     {
-        return borrower;
+        return borrower;              //현재 Loan 객체와 연결된 이용자 객체 반환
     }
 
     /**
@@ -56,8 +56,8 @@ public class Loan
      */
     public void deleteLink()
     {
-        this.borrower = null;
-        this.borrowedBook = null;
+        this.borrower = null;              //Loan에서 이용자 객체로의 링크의 해제
+        this.borrowedBook = null;          //Loan에서 도서 객체로의 링크 해제
     }
 
     /**
@@ -67,6 +67,6 @@ public class Loan
      */
     public LocalDate getLoanDate()
     {
-        return loanDate;
+        return loanDate;            //저장된 대출 날짜 반환
     }
 }
