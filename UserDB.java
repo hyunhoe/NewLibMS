@@ -16,7 +16,7 @@ public class UserDB
      */
     public UserDB()
     {
-        userDB = new TreeSet<User>((u1, u2) -> u1.getStID().compareTo(u2.getStID()));
+        userDB = new TreeSet<User>((u1, u2) -> u1.getStID().compareTo(u2.getStID()));   //학번 기준 오름차순 정렬
     }
 
     /**
@@ -27,12 +27,12 @@ public class UserDB
      */
     public User search(String stID)
     {
-        for(User user : userDB){
-            if(stID.equals(user.getStID())){
-                return user;
-            }
+        for(User user : userDB){                //이용자DB에서 User 객체를 하나씩 꺼냄
+            if(stID.equals(user.getStID())){    //전달받은 학번과 이용자의 학번 비교
+                return user;                    //동일한 학번을 가진 이용자 객체 반환
+            }                                   
         }
-        return null;
+        return null;                            //동일한 학번이 존재하지 않으면 null반환
     }
 
     /**
@@ -42,6 +42,6 @@ public class UserDB
      */
     public void save(User user)
     {
-        userDB.add(user);
+        userDB.add(user);                       //이용자DB에 신규 이용자 객체 저장
     }
 }
