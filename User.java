@@ -51,7 +51,7 @@ public class User
      */
     public boolean check()
     {
-        boolean resultUser = loanData.size() < 3;
+        boolean resultUser = loanData.size() < 3; //boolean으로 대출 권수를 비교
         return resultUser;
     }
 

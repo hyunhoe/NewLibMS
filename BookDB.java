@@ -29,7 +29,7 @@ public class BookDB
      */
     public String generateBookID()
     {
-        return String.format("B%06d", nextID++);
+        return String.format("B%06d", nextID++); //B로 시작하는 BookID생성
     }
 
     /**
