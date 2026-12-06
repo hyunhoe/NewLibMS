@@ -8,10 +8,10 @@ import java.time.*;
  */
 public class Return
 {
-    private LocalDate loanDate;
-    private LocalDate returnDate;
-    private String stID;
-    private String bookID;
+    private LocalDate loanDate;             //책 대출 날짜
+    private LocalDate returnDate;           //책 반납 날짜
+    private String stID;                    //이용자의 학번
+    private String bookID;                  //책 등록번호
 
     /**
      * Return 클래스의 객체 생성자
@@ -22,10 +22,10 @@ public class Return
      */
     public Return(LocalDate loanDate, String stID, String bookID)
     {
-        this.loanDate = loanDate;
-        this.returnDate = LocalDate.now();
-        this.stID = stID;
-        this.bookID = bookID;
+        this.loanDate = loanDate;                   //전달받은 대출 날짜 저장
+        this.returnDate = LocalDate.now();          //현재 날짜를 반납 날짜로 저장
+        this.stID = stID;                           //전달받은 이용자의 학번 저장
+        this.bookID = bookID;                       //전달받은 책 등록번호 저장
     }
 
     /**
@@ -33,9 +33,9 @@ public class Return
      */
     public void display()
     {
-        System.out.println("대출일시: " + loanDate);
-        System.out.println("반납일시: " + returnDate);
-        System.out.println("학번: " + stID);
-        System.out.println("책ID: " + bookID);
+        System.out.println("대출일시: " + loanDate);            //책 대출 날짜 출력
+        System.out.println("반납일시: " + returnDate);          //책 반납 날짜 출력
+        System.out.println("학번: " + stID);                   //이용자의 학번 출력
+        System.out.println("책ID: " + bookID);                 //책 등록번호 출력
     }
 }
