@@ -22,12 +22,12 @@ public class BookDB
     }
 
     /**
-     * generateBookID - 새로운 도서 등록번호를 자동으로 생성하는 메소드
+     * getGenerateBookID - 새로운 도서 등록번호를 자동으로 생성하고 반환하는 메소드
      * ("B000001" ~ "B999999" 형식으로 순차 발급)
      *
      * @return 자동 생성된 책 등록번호
      */
-    public String generateBookID()
+    public String getGenerateBookID()
     {
         return String.format("B%06d", nextID++); //B로 시작하는 BookID생성
     }
