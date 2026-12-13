@@ -36,7 +36,7 @@ public class BookDB
      * search - 책 등록번호로 책을 검색하는 메소드
      *
      * @param bookID 책 등록번호
-     * @return 검색하면 책, 없으면 null
+     * @return 검색한 책, 없으면 null
      */
     public Book search(String bookID)
     {

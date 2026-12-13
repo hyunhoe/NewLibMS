@@ -51,7 +51,7 @@ public class User
      */
     public boolean check()
     {
-        boolean resultUser = loanData.size() < 3; //boolean으로 대출 권수를 비교
+        boolean resultUser = loanData.size() < 3; //대출 권수가 3권 미만인지 확인
         return resultUser;
     }
 
@@ -62,6 +62,6 @@ public class User
      */
     public void deleteLink(Loan loan)
     {
-        this.loanData.remove(loan);
+        this.loanData.remove(loan);   //대출 객체와의 링크 삭제
     }
 }

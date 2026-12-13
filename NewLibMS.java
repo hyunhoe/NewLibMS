@@ -7,7 +7,8 @@ import java.util.*;
  * @author (2023320026_손상우)
  * @version (2026.11.30)
  */
-public class NewLibMS {
+public class NewLibMS
+{
     private String name;            // 시스템 이름
     private UserDB userDB;          // 이용자 데이터베이스
     private BookDB bookDB;          // 도서 데이터베이스
@@ -18,7 +19,8 @@ public class NewLibMS {
      * NewLibMS 객체 생성자
      * 시스템 이름을 설정하고 각 데이터베이스(UserDB, BookDB, LoanDB, ReturnDB)를 초기화합니다.
      */
-    public NewLibMS() {
+    public NewLibMS()
+    {
         this.name = "NewLibrary";
         this.userDB = new UserDB();
         this.bookDB = new BookDB();
@@ -27,13 +29,14 @@ public class NewLibMS {
     }
 
     /**
-     * 신규 회원 가입 기능
+     * 신규 이용자 등록 기능
      * 중복 학번 여부를 확인한 후 신규 이용자를 생성하여 UserDB에 저장합니다.
      * 
      * @param stID 이용자 학번
      * @param name 이용자 이름
      */
-    public void registerUser(String stID, String name) {
+    public void registerUser(String stID, String name)
+    {
         // 1. 학번 중복 확인
         if (userDB.search(stID) != null) {
             System.out.println("이미 등록된 학번입니다.");
@@ -52,7 +55,8 @@ public class NewLibMS {
      * @param title 책 제목
      * @param author 저자
      */
-    public void registerBook(String title, String author) {
+    public void registerBook(String title, String author)
+    {
         // 1. 자동 도서 등록번호 발급
         String generatedBookID = bookDB.getGenerateBookID();
         // 2. 신규 도서 객체 생성 및 DB 저장
@@ -62,13 +66,14 @@ public class NewLibMS {
     }
 
     /**
-     * 도서 대출 기능
-     * 이용자와 도서의 존재 여부 및 대출 가능 조건(도서 대출 중 여부, 이용자 최대 3권 제한)을 확인한 뒤 대출을 처리합니다.
+     * 책 대출 기능
+     * 이용자와 책의 존재 여부 및 대출 가능 조건(책 대출 중 여부, 이용자 최대 3권 제한)을 확인한 뒤 대출을 처리합니다.
      * 
      * @param stID 이용자 학번
      * @param bookID 대출할 도서 등록번호
      */
-    public void borrowBook(String stID, String bookID) {
+    public void borrowBook(String stID, String bookID)
+    {
         // 1. 책 및 이용자 검색
         Book book = bookDB.search(bookID);
         User user = userDB.search(stID);
@@ -118,8 +123,8 @@ public class NewLibMS {
     }
 
     /**
-     * 도서 반납 기능
-     * 도서의 존재 여부 및 현재 대출 중 상태를 확인한 뒤, 기존 대출 객체의 링크를 모두 해제하고 반납 기록을 생성·저장합니다.
+     * 책 반납 기능
+     * 책의 존재 여부 및 현재 대출 중 상태를 확인한 뒤, 기존 대출 객체의 링크를 모두 해제하고 반납 기록을 생성·저장합니다.
      *
      * @param bookID 반납하려는 도서의 등록번호
      */

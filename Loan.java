@@ -56,8 +56,8 @@ public class Loan
      */
     public void deleteLink()
     {
-        this.borrower = null;              //Loan에서 이용자 객체로의 링크의 해제
-        this.borrowedBook = null;          //Loan에서 도서 객체로의 링크 해제
+        this.borrower = null;              //Loan에서 이용자 객체로의 링크 삭제
+        this.borrowedBook = null;          //Loan에서 책 객체로의 링크 삭제
     }
 
     /**

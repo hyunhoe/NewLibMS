@@ -73,6 +73,6 @@ public class Book
      */
     public void deleteLink()
     {
-        this.loanData = null;       //대출 객체와의 링크 해제
+        this.loanData = null;       //대출 객체와의 링크 삭제
     }
 }
