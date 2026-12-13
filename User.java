@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class User
 {
-    private String stID; // private 
+    private String stID;
     private String name; 
     ArrayList<Loan> loanData;
 
