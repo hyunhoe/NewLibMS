@@ -1,4 +1,5 @@
 import java.util.*;
+import java.time.*;
 
 /**
  * NewLibMS 도서관 관리 시스템의 메인 제어 클래스
@@ -161,14 +162,17 @@ public class NewLibMS
         user.deleteLink(temporaryLoan);
         // 8. LoanDB에서 완료된 Loan 객체 삭제
         loanDB.removeLoan(temporaryLoan);
-        // 9. 반납 기록(Return) 객체 생성
-        Return returnRecord = new Return(temporaryLoan.getLoanDate(), user.getStID(), bookID);
-        // 10. 반납 확인증(반납 정보) 및 잔여 대출 권수 출력
+        // 9. 대출일과 학번을 반환 받아 저장
+        LocalDate LoanDate = temporaryLoan.getLoanDate();
+        String stID = user.getStID();
+        // 10. 반납 기록(Return) 객체 생성
+        Return returnRecord = new Return(LoanDate,stID, bookID);
+        // 11. 반납 확인증(반납 정보) 및 잔여 대출 권수 출력
         System.out.println("\n=== 반납 확인증 ===");
         returnRecord.display();
         System.out.println("현재 총 대출 권수: " + user.loanData.size() + "권");
         System.out.println("===================");
-        // 11. 반납 기록을 ReturnDB에 저장
+        // 12. 반납 기록을 ReturnDB에 저장
         returnDB.save(returnRecord);        
     }
 
