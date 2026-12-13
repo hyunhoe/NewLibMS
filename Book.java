@@ -8,8 +8,8 @@ public class Book
 {
     private String title;            // 책 제목
     private String author;           // 저자
-    private String bookID;           // private
-    Loan loanData;                   // Loan과 1:1 연관
+    private String bookID;           // 책 등록번호
+    Loan loanData;                   // 대출 정보(대출 중이 아니면 null)
 
     /**
      * Book - 클래스의 객체 생성자
@@ -42,8 +42,8 @@ public class Book
     public void display()
     {
         System.out.println("책 제목: " + title);      //책 제목 출력
-        System.out.println("저자 : " + author);       //저자 출력
-        System.out.println("책 ID: " + bookID);      //책 등록번호 출력
+        System.out.println("저자: " + author);       //저자 출력
+        System.out.println("책 등록번호: " + bookID);      //책 등록번호 출력
     }
 
     /**

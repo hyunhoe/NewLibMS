@@ -8,7 +8,7 @@ import java.util.*;
  */
 public class ReturnDB
 {
-    private ArrayList<Return> returnDB; // ArrayList
+    private ArrayList<Return> returnDB; // 반납 기록 데이터베이스
 
     /**
      * ReturnDB 클래스의 객체 생성자

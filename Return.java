@@ -36,6 +36,6 @@ public class Return
         System.out.println("대출일시: " + loanDate);            //책 대출 날짜 출력
         System.out.println("반납일시: " + returnDate);          //책 반납 날짜 출력
         System.out.println("학번: " + stID);                   //이용자의 학번 출력
-        System.out.println("책ID: " + bookID);                 //책 등록번호 출력
+        System.out.println("책 등록번호: " + bookID);                 //책 등록번호 출력
     }
 }

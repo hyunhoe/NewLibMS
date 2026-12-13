@@ -7,9 +7,13 @@ import java.util.*;
  * @version (2026.11.23)
  */
 public class LoanDB {
-    private ArrayList<Loan> loanDB; // ArrayList
+    private ArrayList<Loan> loanDB; // 대출 기록 데이터베이스
 
-    public LoanDB() {
+    /**
+     * LoanDB 클래스의 객체 생성자
+     */
+    public LoanDB()
+    {
         this.loanDB = new ArrayList<Loan>(); //대출 객체를 저장할 ArrayList생성
     }
 
@@ -18,7 +22,8 @@ public class LoanDB {
      * 
      * @param loan 새로 추가할 대출 객체(Loan)
      */
-    public void save(Loan loan) {
+    public void save(Loan loan)
+    {
         this.loanDB.add(loan); //전달받은 Loan객체를 LoanDB에 추가
     }
 

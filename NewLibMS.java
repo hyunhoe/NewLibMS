@@ -19,7 +19,7 @@ public class NewLibMS {
      * 시스템 이름을 설정하고 각 데이터베이스(UserDB, BookDB, LoanDB, ReturnDB)를 초기화합니다.
      */
     public NewLibMS() {
-        this.name = "NewLibMS System";
+        this.name = "NewLibrary";
         this.userDB = new UserDB();
         this.bookDB = new BookDB();
         this.loanDB = new LoanDB();
@@ -106,11 +106,10 @@ public class NewLibMS {
         // 5. 대출 객체 생성 (User 및 Book과 양방향 링크 연결)
         Loan loan = new Loan(user, book);
 
-        // 6. 대출 확인증 출력 및 LoanDB 저장
+        // 6. 대출 확인증(대출 정보와 대출 권수 출력)
         System.out.println("\n=== 대출 확인증 ===");
         loan.display();
 
-        // 6.1. 이용자의 현재 총 대출 권수 표시
         System.out.println("현재 총 대출 권수: " + user.loanData.size() + "권");
         System.out.println("===================");
         

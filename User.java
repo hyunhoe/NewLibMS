@@ -8,9 +8,9 @@ import java.util.*;
  */
 public class User
 {
-    private String stID; // private 
-    private String name; 
-    ArrayList<Loan> loanData;
+    private String stID; // 학번
+    private String name; // 이름
+    ArrayList<Loan> loanData; // 대출 목록(최대 3권)
 
     /**
      * User 클래스의 객체 생성자
@@ -40,8 +40,8 @@ public class User
      */
     public void display()
     {
-        System.out.println("학번 : " + stID);
-        System.out.println("이름 : " + name);
+        System.out.println("학번: " + stID);
+        System.out.println("이름: " + name);
     }
 
     /**
