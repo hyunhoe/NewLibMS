@@ -153,11 +153,11 @@ public class NewLibMS
         Loan temporaryLoan = book.findLoan();
         // 4. Loan 객체와 링크된 대출자(User) 객체 조회
         User user = temporaryLoan.findUser();
-        // 5. Book 객체의 Loan 링크 해제
+        // 5. Book 객체의 Loan 링크 삭제
         book.deleteLink();
-        // 6. Loan 객체 내부 User와 Book을 null로 초기화하여 링크 해제
+        // 6. Loan 객체 내부 User와 Book을 null로 초기화하여 링크 삭제
         temporaryLoan.deleteLink();
-        // 7. User 객체의 대출 목록에서 해당 Loan 링크 해제
+        // 7. User 객체의 대출 목록에서 해당 Loan 링크 삭제
         user.deleteLink(temporaryLoan);
         // 8. LoanDB에서 완료된 Loan 객체 삭제
         loanDB.removeLoan(temporaryLoan);
