@@ -91,13 +91,13 @@ public class NewLibMS {
 
         // 4. 2차 alt: 조건별 안내 메시지 출력 및 대출 불가 시 종료
         if ((resultBook == false) && (resultUser == false)) {
-            System.out.println("해당 책은 대출중! & 이용자는 3권까지만 대출 가능!");
+            System.out.println("해당 책은 대출중! & 이용자는 3권까지만 대출 가능! 따라서 대출이 불가능합니다");
             return;
         } else if ((resultBook == true) && (resultUser == false)) {
-            System.out.println("책 대출가능! & 이용자는 3권까지만 대출 가능!");
+            System.out.println("책 대출가능! & 이용자는 3권까지만 대출 가능! 따라서 대출이 불가능합니다");
             return;
         } else if ((resultBook == false) && (resultUser == true)) {
-            System.out.println("해당 책은 대출중! & 이용자 대출 가능!");
+            System.out.println("해당 책은 대출중! & 이용자 대출 가능! 따라서 대출이 불가능합니다");
             return;
         } else {
             System.out.println("책 대출가능! & 이용자 대출 가능!");
@@ -109,11 +109,13 @@ public class NewLibMS {
         // 6. 대출 확인증 출력 및 LoanDB 저장
         System.out.println("\n=== 대출 확인증 ===");
         loan.display();
-        loanDB.save(loan);
 
-        // 7. 이용자의 현재 총 대출 권수 표시
+        // 6.1. 이용자의 현재 총 대출 권수 표시
         System.out.println("현재 총 대출 권수: " + user.loanData.size() + "권");
         System.out.println("===================");
+        
+        // 7. loanDB에 대출 객체 저장
+        loanDB.save(loan);
     }
 
     /**
